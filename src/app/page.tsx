@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { Alert, Badge, Button, Container, Group, Paper, Text, Title, useMantineColorScheme } from '@mantine/core';
+import { Alert, Badge, Button, Container, Group, Paper, Text, Title, useComputedColorScheme, useMantineColorScheme } from '@mantine/core';
 import { ingredients } from '../constants/ingredients';
 import { QuantityInput } from '../components/QuantityInput';
 import { OptimizationResults } from '../components/OptimizationResults';
@@ -11,7 +11,8 @@ const empty = () => Object.fromEntries(ingredients.map(i => [i.id, '0'])) as Rec
 export default function Home() {
   const [values, setValues] = useState(empty), [limit, setLimit] = useState('0');
   const [calculatedInput, setCalculatedInput] = useState<OptimizationInput | null>(null);
-  const { colorScheme, setColorScheme } = useMantineColorScheme();
+  const { setColorScheme } = useMantineColorScheme();
+  const colorScheme = useComputedColorScheme('light', { getInitialValueInEffect: true });
   const { result, busy, error, run, snapshot, canLoadMore } = useOptimization();
   const valid = ingredients.every(i => parseQuantity(values[i.id]) !== null) && parseQuantity(limit) !== null && Number(limit) <= 50;
   const input: OptimizationInput = { inventory: Object.fromEntries(ingredients.map(i => [i.id, Number(values[i.id])])) as IngredientQuantities, requestLimit: Number(limit) };
