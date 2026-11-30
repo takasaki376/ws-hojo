@@ -1,0 +1,6 @@
+{
+  "name": "ws-hojo", "version": "1.0.0", "private": true,
+  "scripts": { "dev": "next dev --webpack", "build": "next build --webpack", "start": "next start", "test": "vitest run", "typecheck": "tsc --noEmit" },
+  "dependencies": { "next": "16.4.6", "react": "19.2.4", "react-dom": "19.2.4", "@mantine/core": "9.8.3", "@mantine/hooks": "9.8.3", "glpk.js": "5.0.0" },
+  "devDependencies": { "typescript": "^5.9.3", "@types/node": "^24.0.0", "@types/react": "^19.2.0", "@types/react-dom": "^19.2.0", "vitest": "5.1.2" }
+}
